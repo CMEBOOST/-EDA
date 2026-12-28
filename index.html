@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz: DSSI-Pre-Test (mockup)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Sarabun', 'Noto Sans Thai', 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f5f6f8; color: #222; line-height: 1.6; }
+  header.top { background: #1f3a5f; color: #fff; padding: .7rem 1.2rem; position: sticky; top: 0; z-index: 5; }
+  header.top h1 { font-size: 1.15rem; margin: 0; }
+  header.top .meta { font-size: .9rem; margin-top: .2rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .mock { background: #ffd54f; color: #3e2c00; border-radius: 4px; padding: 0 .4rem; font-weight: 700; font-size: .8rem; }
+  nav.tabs { display: flex; gap: .3rem; max-width: 960px; margin: 1rem auto 0; padding: 0 1.2rem; }
+  nav.tabs button { border: 1px solid #cfd5dc; border-bottom: 0; background: #e9edf2; padding: .45rem 1rem; border-radius: 8px 8px 0 0; font: 600 .95rem 'Sarabun', sans-serif; cursor: pointer; }
+  nav.tabs button.on { background: #fff; color: #1f3a5f; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 1.2rem 3rem; }
+  .panel { display: none; } .panel.on { display: block; }
+  section { background: #fff; border: 1px solid #e3e6ea; border-radius: 10px; padding: .8rem 1.1rem; margin: 0 0 1rem; }
+  h2 { font-size: 1.05rem; margin: .2rem 0 .6rem; color: #1f3a5f; }
+  h3, h4 { color: #1f3a5f; margin: .9rem 0 .3rem; }
+  code { background: #f1f3f5; padding: 0 .25rem; border-radius: 4px; font-size: .92em; }
+  pre { background: #111827; color: #f9fafb; padding: .7rem .9rem; border-radius: 8px; overflow-x: auto; font-size: .88rem; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .8rem; }
+  .file { border: 1px solid #dfe4ea; border-radius: 8px; padding: .6rem .8rem; }
+  .file .name { font-weight: 700; } .file .sub { color: #5b6573; font-size: .88rem; }
+  .btn { display: inline-block; background: #1565c0; color: #fff; border: 0; border-radius: 6px; padding: .3rem .8rem; font: 700 .88rem 'Sarabun', sans-serif; cursor: pointer; text-decoration: none; margin: .3rem .3rem 0 0; }
+  .btn.light { background: #e9edf2; color: #1f3a5f; }
+  .btn:disabled { background: #bbb; cursor: default; }
+  .preview { overflow-x: auto; margin-top: .5rem; display: none; }
+  .preview.on { display: block; }
+  table { border-collapse: collapse; font-size: .85rem; }
+  th, td { border: 1px solid #cfd5dc; padding: .2rem .5rem; white-space: nowrap; }
+  th { background: #eef2f6; }
+  td.empty { background: #fff8e1; }
+  .q { padding: .6rem 0; border-top: 1px solid #eef0f2; }
+  .q:first-of-type { border-top: 0; }
+  .q .no { font-weight: 700; margin-right: .35rem; }
+  .ansrow { margin-top: .3rem; display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
+  input.ans { width: 11rem; padding: .25rem .5rem; font: 1rem 'Sarabun', sans-serif; border: 1px solid #9aa5b1; border-radius: 6px; }
+  input.ans.bad { border-color: #c62828; background: #fdecea; }
+  input.ans.sent { border-color: #2e7d32; background: #eef8ef; }
+  .res { font-weight: 600; font-size: .9rem; }
+  .res.ok { color: #2e7d32; } .res.no { color: #c62828; }
+  .note { background: #fffbea; border: 1px solid #f0d68a; border-radius: 8px; padding: .45rem .8rem; font-size: .92rem; }
+  .bar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+  @media print { header.top, nav.tabs, .btn, .ansrow { display: none !important; } .panel { display: block !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Quiz</h1>
+  <div class="meta"><span class="mock">MOCKUP</span><span>รหัสนักศึกษา: 67000000001 (ตัวอย่าง)</span><span id="progress"></span></div>
+</header>
+
+<nav class="tabs">
+  <button data-tab="exam" class="on">ข้อสอบ</button>
+  <button data-tab="data">ข้อมูล</button>
+  <button data-tab="cheat">Cheat sheet</button>
+</nav>
+
+<main>
+  <div class="panel on" id="tab-exam">
+    <section id="rules"></section>
+    <div id="questions"></div>
+    <section class="bar">
+      <button class="btn" id="export">ดาวน์โหลดคำตอบ (CSV)</button>
+      <button class="btn light" id="clear">ล้างคำตอบในเครื่องนี้</button>
+      <span class="note">Mockup: ปุ่ม "ส่ง" ตรวจแค่ว่าเป็นจำนวนเต็ม แล้วเก็บไว้ในเบราว์เซอร์ ระบบจริงจะตรวจที่เซิร์ฟเวอร์และแสดง ✓/✗</span>
+    </section>
+  </div>
+  <div class="panel" id="tab-data">
+    <section>
+      <h2>ดาวน์โหลดข้อมูล</h2>
+      <p>ข้อมูลทั้งหมดเป็นข้อมูลจำลอง ใช้ได้เฉพาะในการสอบนี้ ดาวน์โหลดแล้วเขียนโปรแกรม (เช่น Python + pandas) หาคำตอบ</p>
+      <div class="files" id="files"></div>
+    </section>
+  </div>
+  <div class="panel" id="tab-cheat"><section id="cheat-body"></section></div>
+</main>
+
+<script src="quiz-data.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
